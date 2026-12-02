@@ -21,74 +21,26 @@ function PortfolioApp() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isConsoleOpen, setIsConsoleOpen] = useState(false);
+  const { theme } = useTheme();
 
   return (
-    <div
-      className="min-h-screen relative bg-[#fafafa] text-black bg-clean-grid-light flex flex-col selection:bg-black selection:text-white transition-colors duration-200 overflow-x-hidden"
-    >
-      {/* Sticky Clean Navbar */}
-      <Navbar 
-        onOpenResume={() => setIsResumeOpen(true)} 
-        onOpenConsole={() => setIsConsoleOpen(true)}
-      />
-
-      {/* Main Content Sections in Clean Bento Grid Hierarchy */}
+    <div className={`min-h-screen relative flex flex-col transition-colors duration-200 overflow-x-hidden ${theme === 'dark' ? 'bg-zinc-950 text-white bg-clean-grid-dark selection:bg-white selection:text-black' : 'bg-[#fafafa] text-black bg-clean-grid-light selection:bg-black selection:text-white'}`}>
+      <Navbar onOpenResume={() => setIsResumeOpen(true)} onOpenConsole={() => setIsConsoleOpen(true)} />
       <main className="flex-grow relative z-10">
-        {/* Bento Hero */}
-        <Hero 
-          onOpenResume={() => setIsResumeOpen(true)} 
-          onOpenConsole={() => setIsConsoleOpen(true)}
-        />
-
-        {/* About & ASTU Engineering Background Bento */}
+        <Hero onOpenResume={() => setIsResumeOpen(true)} onOpenConsole={() => setIsConsoleOpen(true)} />
         <About />
-
-        {/* Engineering Journey Progression */}
         <JourneyTimeline />
-
-        {/* Categorized Skills Grid with Instant Search */}
         <SkillsSection />
-
-        {/* Featured Projects Bento Grid with Interactive Architecture & Search */}
-        <FeaturedProjects onSelectProject={(p) => setSelectedProject(p)} />
-
-        {/* Full-Stack Layered Architecture Grid */}
+        <FeaturedProjects onSelectProject={(project) => setSelectedProject(project)} />
         <FullStackArchitecture />
-
-        {/* Problem Solver (LeetCode, Kaggle, DSA, Algorithmic Logic) */}
         <ProblemSolver />
-
-        {/* Experience (iCog Labs) & Education (ASTU) */}
         <ExperienceSection />
-
-        {/* Contact Section with Validated Channels */}
         <ContactSection />
       </main>
-
-      {/* Footer */}
       <Footer />
-
-      {/* Project Detail Modal */}
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
-
-      {/* Realistic Printable Resume Modal */}
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-      />
-
-      {/* Interactive Developer Terminal / Command Palette (New Feature) */}
-      <DevConsoleWidget
-        isOpen={isConsoleOpen}
-        onClose={() => setIsConsoleOpen(false)}
-        onOpenResume={() => {
-          setIsConsoleOpen(false);
-          setIsResumeOpen(true);
-        }}
-      />
+      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
+      <DevConsoleWidget isOpen={isConsoleOpen} onClose={() => setIsConsoleOpen(false)} onOpenResume={() => { setIsConsoleOpen(false); setIsResumeOpen(true); }} />
     </div>
   );
 }
